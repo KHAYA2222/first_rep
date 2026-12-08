@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/auth/presentation/auth_gate.dart';
 
 class FitnessApp extends StatelessWidget {
   const FitnessApp({super.key});
@@ -11,7 +12,7 @@ class FitnessApp extends StatelessWidget {
       title: 'FirstRep',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      home: const Scaffold(body: Center(child: Text('Firebase connected'))),
+      home: const AuthGate(),
     );
   }
 }
