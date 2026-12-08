@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "779636327528",
+    "project_id": "firstrep-khaya",
+    "storage_bucket": "firstrep-khaya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:779636327528:android:e7167c4d41902d1db067dd",
+        "android_client_info": {
+          "package_name": "za.co.khayelihle.first_rep"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCc3PdVWJv-pLjovA9GTaKT2z3y70J-T18"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
