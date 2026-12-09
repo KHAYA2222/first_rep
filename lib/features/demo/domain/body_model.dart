@@ -1,8 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'dart:math' as math;
-
-import 'package:flutter/material.dart';
 
 const double kStageW = 300;
 const double kStageH = 260;

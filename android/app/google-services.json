@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "779636327528",
+    "firebase_url": "https://firstrep-khaya-default-rtdb.firebaseio.com",
     "project_id": "firstrep-khaya",
     "storage_bucket": "firstrep-khaya.firebasestorage.app"
   },
@@ -12,7 +13,20 @@
           "package_name": "za.co.khayelihle.first_rep"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "779636327528-ugf3nnaghkfptcqgo2uft9m2okmdsdn2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "za.co.khayelihle.first_rep",
+            "certificate_hash": "e9f5d78bfa100f9e199cfe12997aa91224de34d1"
+          }
+        },
+        {
+          "client_id": "779636327528-411831juhhtnfv43j5g42pfkqjdll5rb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCc3PdVWJv-pLjovA9GTaKT2z3y70J-T18"
@@ -20,7 +34,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "779636327528-411831juhhtnfv43j5g42pfkqjdll5rb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

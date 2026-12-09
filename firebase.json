@@ -1,1 +1,24 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"firstrep-khaya","appId":"1:779636327528:android:e7167c4d41902d1db067dd","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"firstrep-khaya","configurations":{"android":"1:779636327528:android:e7167c4d41902d1db067dd"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "firstrep-khaya",
+          "appId": "1:779636327528:android:e7167c4d41902d1db067dd",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "firstrep-khaya",
+          "configurations": {
+            "android": "1:779636327528:android:e7167c4d41902d1db067dd"
+          }
+        }
+      }
+    }
+  }
+}

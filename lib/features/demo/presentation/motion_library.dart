@@ -1,10 +1,4 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
-import '../../../core/theme/app_theme.dart';
-import '../domain/body_model.dart';
-import '../domain/motion.dart';
-import 'exercise_painter.dart';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 

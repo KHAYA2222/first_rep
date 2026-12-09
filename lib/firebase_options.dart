@@ -57,6 +57,8 @@ class DefaultFirebaseOptions {
     appId: '1:779636327528:android:e7167c4d41902d1db067dd',
     messagingSenderId: '779636327528',
     projectId: 'firstrep-khaya',
+    databaseURL: 'https://firstrep-khaya-default-rtdb.firebaseio.com',
     storageBucket: 'firstrep-khaya.firebasestorage.app',
   );
+
 }

@@ -5,10 +5,14 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   Future<void>? _googleInitialization;
 
-  Stream<String?> get userIds => _auth
-      .authStateChanges()
-      .map((user) => user == null || user.isAnonymous ? null : user.uid)
-      .distinct();
+  Stream<String?> get userIds =>
+      _auth.authStateChanges().asyncMap((user) async {
+        if (user?.isAnonymous ?? false) {
+          await _auth.signOut();
+          return null;
+        }
+        return user?.uid;
+      }).distinct();
 
   Future<void> signInWithEmail(String email, String password) async {
     await _auth.signInWithEmailAndPassword(email: email, password: password);
@@ -38,14 +42,17 @@ class AuthService {
   }
 
   Future<void> signOut() async {
-    if (_auth.currentUser?.providerData.any(
-          (provider) => provider.providerId == 'google.com',
-        ) ??
-        false) {
-      await _initializeGoogle();
-      await GoogleSignIn.instance.signOut();
+    try {
+      if (_auth.currentUser?.providerData.any(
+            (provider) => provider.providerId == 'google.com',
+          ) ??
+          false) {
+        await _initializeGoogle();
+        await GoogleSignIn.instance.signOut();
+      }
+    } finally {
+      await _auth.signOut();
     }
-    await _auth.signOut();
   }
 
   Future<void> _initializeGoogle() async {

@@ -23,10 +23,8 @@ class _AuthGateState extends State<AuthGate> {
       stream: _userIds,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Scaffold(
-            body: Center(
-              child: Text('Authentication error: ${snapshot.error}'),
-            ),
+          return const Scaffold(
+            body: Center(child: Text('Unable to verify your session.')),
           );
         }
         if (snapshot.connectionState == ConnectionState.waiting) {

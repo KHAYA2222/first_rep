@@ -31,11 +31,11 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
   Future<void> _toggle(String id, bool done, String? revision) async {
     try {
       await _repository.setCompleted(id, done, revision);
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not save: $e')));
+      ).showSnackBar(const SnackBar(content: Text('Could not save progress.')));
     }
   }
 
@@ -78,11 +78,13 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
     setState(() => _savingSchedule = true);
     try {
       await _repository.saveSchedule(schedule);
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Could not save schedule: $e')));
+        ).showSnackBar(
+          const SnackBar(content: Text('Could not save your schedule.')),
+        );
       }
     } finally {
       if (mounted) setState(() => _savingSchedule = false);
@@ -113,10 +115,12 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
                     setState(() => _signingOut = true);
                     try {
                       await widget.onSignOut();
-                    } catch (e) {
+                    } catch (_) {
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Could not sign out: $e')),
+                        const SnackBar(
+                          content: Text('Could not sign out. Please try again.'),
+                        ),
                       );
                     } finally {
                       if (mounted) setState(() => _signingOut = false);
@@ -129,7 +133,7 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
         stream: _scheduleStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text('Error: ${snapshot.error}'));
+            return const Center(child: Text('Unable to load your roadmap.'));
           }
           final schedule = snapshot.data;
           if (schedule == null) {
@@ -145,7 +149,9 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
             stream: _completedStream,
             builder: (context, progressSnapshot) {
               if (progressSnapshot.hasError) {
-                return Center(child: Text('Error: ${progressSnapshot.error}'));
+                return const Center(
+                  child: Text('Unable to load your progress.'),
+                );
               }
               final completed = progressSnapshot.data;
               if (completed == null) {

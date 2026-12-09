@@ -39,20 +39,39 @@ class _SignInScreenState extends State<SignInScreen> {
       await action();
       if (mounted && success != null) setState(() => _message = success);
     } on FirebaseAuthException catch (error) {
-      if (mounted) setState(() => _message = error.message ?? error.code);
+      if (mounted) {
+        setState(() => _message = _firebaseAuthError(error.code));
+      }
     } on GoogleSignInException catch (error) {
       if (mounted) {
         setState(
           () => _message = error.code == GoogleSignInExceptionCode.canceled
               ? 'Google sign-in was canceled.'
-              : 'Google sign-in failed: ${error.description ?? error.code.name}',
+              : 'Google sign-in failed. Please try again.',
         );
       }
     } catch (error) {
-      if (mounted) setState(() => _message = 'Authentication failed: $error');
+      if (mounted) {
+        setState(
+          () => _message = 'Authentication failed. Please try again.',
+        );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  String _firebaseAuthError(String code) {
+    return switch (code) {
+      'invalid-credential' || 'wrong-password' || 'user-not-found' =>
+        'The email or password is incorrect.',
+      'email-already-in-use' =>
+        'Unable to create an account with this email address.',
+      'too-many-requests' => 'Too many attempts. Please try again later.',
+      'network-request-failed' =>
+        'Check your internet connection and try again.',
+      _ => 'Authentication failed. Please try again.',
+    };
   }
 
   void _submit() {
@@ -242,9 +261,15 @@ class _SignInScreenState extends State<SignInScreen> {
                                 ),
                               ),
                             ),
-                            validator: (value) => value == null || value.isEmpty
-                                ? 'Enter your password.'
-                                : null,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Enter your password.';
+                              }
+                              if (_creatingAccount && value.length < 12) {
+                                return 'Use at least 12 characters.';
+                              }
+                              return null;
+                            },
                           ),
                           if (!_creatingAccount)
                             Align(

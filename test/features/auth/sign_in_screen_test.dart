@@ -74,11 +74,11 @@ void main() {
       find.byType(TextFormField).at(0),
       ' user@example.com ',
     );
-    await tester.enterText(find.byType(TextFormField).at(1), 'password');
+    await tester.enterText(find.byType(TextFormField).at(1), 'long-password');
     await tapVisible(tester, find.text('Sign in'));
     expect(auth.action, 'sign-in');
     expect(auth.email, 'user@example.com');
-    expect(auth.password, 'password');
+    expect(auth.password, 'long-password');
   });
 
   testWidgets('creates an account and reports authentication errors', (
@@ -90,7 +90,7 @@ void main() {
       find.byType(TextFormField).at(0),
       'user@example.com',
     );
-    await tester.enterText(find.byType(TextFormField).at(1), 'password');
+    await tester.enterText(find.byType(TextFormField).at(1), 'long-password');
     await tapVisible(
       tester,
       find.widgetWithText(FilledButton, 'Create account'),
@@ -100,7 +100,7 @@ void main() {
     await tapVisible(tester, find.text('Already have an account? Sign in'));
     auth.failSignIn = true;
     await tapVisible(tester, find.text('Sign in'));
-    expect(find.text('Invalid credentials'), findsOneWidget);
+    expect(find.text('The email or password is incorrect.'), findsOneWidget);
   });
 
   testWidgets('supports Google sign-in and password reset', (tester) async {
