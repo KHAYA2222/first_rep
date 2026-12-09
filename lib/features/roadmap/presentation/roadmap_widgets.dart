@@ -150,6 +150,7 @@ class WeekCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final phase = Phase.ofWeek(week, totalWeeks: totalWeeks);
     final doneCount = workouts.where(isDone).length;
+    final isLocked = doneCount == workouts.length;
     final orderedWorkouts = [...workouts];
     if (dates != null) {
       orderedWorkouts.sort((a, b) => dates![a.day]!.compareTo(dates![b.day]!));
@@ -163,54 +164,89 @@ class WeekCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(
+          color: isLocked
+              ? AppColors.accent.withValues(alpha: 0.35)
+              : Colors.white10,
+        ),
       ),
-      child: ExpansionTile(
-        initiallyExpanded: week == 1,
-        shape: shape,
-        collapsedShape: shape,
-        leading: CircleAvatar(
-          backgroundColor: AppColors.accent.withValues(alpha: 0.12),
-          child: Text(
-            '$week',
-            style: const TextStyle(
-              color: AppColors.accent,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        title: Text(
-          'Week $week',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        subtitle: Text(
-          '${phase.label} • $doneCount/${workouts.length} completed',
-          style: const TextStyle(fontSize: 11, color: Colors.white54),
-        ),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  phase.description,
-                  style: const TextStyle(color: AppColors.accent, fontSize: 12),
+      child: isLocked
+          ? ListTile(
+              shape: shape,
+              leading: CircleAvatar(
+                backgroundColor: AppColors.accent.withValues(alpha: 0.12),
+                child: const Icon(
+                  Icons.lock,
+                  size: 18,
+                  color: AppColors.accent,
                 ),
-                const SizedBox(height: 12),
-                for (final workout in orderedWorkouts)
-                  WorkoutTile(
-                    workout: workout,
-                    phase: phase,
-                    date: dates?[workout.day],
-                    done: isDone(workout),
-                    onChanged: (value) => onToggle(workout, value),
+              ),
+              title: Text(
+                'Week $week',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: Text(
+                '${phase.label} • Completed and locked',
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: Colors.white54,
+                ),
+              ),
+              trailing: const Icon(
+                Icons.check_circle,
+                color: AppColors.accent,
+              ),
+            )
+          : ExpansionTile(
+              initiallyExpanded: week == 1,
+              shape: shape,
+              collapsedShape: shape,
+              leading: CircleAvatar(
+                backgroundColor: AppColors.accent.withValues(alpha: 0.12),
+                child: Text(
+                  '$week',
+                  style: const TextStyle(
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.bold,
                   ),
+                ),
+              ),
+              title: Text(
+                'Week $week',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: Text(
+                '${phase.label} • $doneCount/${workouts.length} completed',
+                style: const TextStyle(fontSize: 11, color: Colors.white54),
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        phase.description,
+                        style: const TextStyle(
+                          color: AppColors.accent,
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      for (final workout in orderedWorkouts)
+                        WorkoutTile(
+                          workout: workout,
+                          phase: phase,
+                          date: dates?[workout.day],
+                          done: isDone(workout),
+                          onChanged: (value) =>
+                              onToggle(workout, value),
+                        ),
+                    ],
+                  ),
+                ),
               ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }

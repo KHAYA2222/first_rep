@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:first_rep/core/theme/app_theme.dart';
+import 'package:first_rep/features/roadmap/data/program.dart';
 import 'package:first_rep/features/roadmap/data/progress_repository.dart';
 import 'package:first_rep/features/roadmap/data/roadmap_schedule.dart';
 import 'package:first_rep/features/roadmap/presentation/roadmap_screen.dart';
@@ -10,13 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 class FakeProgressRepository implements ProgressRepository {
   final schedules = StreamController<RoadmapSchedule>();
   RoadmapSchedule? saved;
+  Set<String> completed = {'1-MON'};
 
   @override
   Stream<RoadmapSchedule> watchSchedule() => schedules.stream;
 
   @override
   Stream<Set<String>> watchCompleted(String? revision) =>
-      Stream.value(revision == null ? {'1-MON'} : <String>{});
+      Stream.value(revision == null ? completed : <String>{});
 
   @override
   Future<void> saveSchedule(RoadmapSchedule schedule) async {
@@ -112,5 +114,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.saved?.weeks, 8);
     expect(find.text('0 of 32 activities completed'), findsOneWidget);
+  });
+
+  testWidgets('completed weeks are compact and cannot be reopened', (
+    tester,
+  ) async {
+    final repository = FakeProgressRepository()
+      ..completed = {
+        for (final workout in Program.workouts) '1-${workout.day}',
+      };
+    addTearDown(repository.schedules.close);
+    repository.schedules.add(RoadmapSchedule.initial());
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: RoadmapScreen(repository: repository, onSignOut: () async {}),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Week 1'), 300);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Completed and locked'), findsOneWidget);
+    expect(find.byIcon(Icons.lock), findsOneWidget);
+    expect(find.byType(CheckboxListTile), findsNothing);
+
+    await tester.tap(find.text('Week 1'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CheckboxListTile), findsNothing);
   });
 }

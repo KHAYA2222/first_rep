@@ -223,6 +223,7 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
         const SizedBox(height: 18),
         for (var week = 1; week <= schedule.weeks; week++)
           WeekCard(
+            key: ValueKey(week),
             week: week,
             totalWeeks: schedule.weeks,
             workouts: workouts,
